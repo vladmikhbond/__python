@@ -16,3 +16,8 @@ async def post_messages(message: Message):
     messages.append(message)
     write_all(messages)
     return messages
+
+
+
+from fastapi.staticfiles import StaticFiles
+app.mount("/static", StaticFiles(directory="chat\\\\static"))
