@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+    
+        {
+            "name": "Python: Uvicorn",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "uvicorn",
+            "args": [
+                "chat.main:app",
+                "--reload"
+            ],
+            "serverReadyAction": {
+                "action": "debugWithChrome",
+                "pattern": "Uvicorn running on (\\S+)",
+                "uriFormat": "%s/messages"
+            },
+            "justMyCode": true,
+            "subProcess": true
+        }
+    ]
+}

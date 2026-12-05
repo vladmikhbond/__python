@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Чат</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+</head>
+<body>
+    <main class="container">
+        <h2>Чат</h2>
+        <form method="post">
+            <textarea name="text" placeholder="Message" ></textarea>
+            <input name="sign" placeholder="Sign" required >
+            <button type="submit">Send</button>
+        </form>
+       
+        <div>
+            {% for m in messages%} 
+            <article>
+                {{ m.text }}
+                <footer>{{ m.sign }} | {{ m.when }}</footer>
+            </article>
+            {% endfor %}
+        </div>
+    </main>
+</body>
+</html>
